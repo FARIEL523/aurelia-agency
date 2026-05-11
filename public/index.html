@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crafting Digital Dominance</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- AOS CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+
+    <!-- Tailwind Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              charcoal: "#0D0D0D",
+              offwhite: "#F5F5F5",
+              lime: "#D4FF00",
+            },
+            fontFamily: {
+              serif: ['"Playfair Display"', "serif"],
+              sans: ["Inter", "sans-serif"],
+            },
+            backgroundImage: {
+              grain:
+                "radial-gradient(circle at 20% 30%, rgba(255,255,255,0.08) 0, transparent 45%), radial-gradient(circle at 80% 70%, rgba(255,255,255,0.06) 0, transparent 40%)",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body.preloading {
+        overflow: hidden;
+      }
+
+      body.grain-overlay {
+        isolation: isolate;
+      }
+
+      body.grain-overlay::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 60;
+        opacity: 0.045;
+        mix-blend-mode: soft-light;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
+        background-size: 180px 180px;
+        background-repeat: repeat;
+      }
+
+      #preloader {
+        transition: opacity 500ms ease;
+      }
+
+      #preloader.hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .preloader-wordmark {
+        animation: wordmarkPulse 1.2s ease-in-out infinite;
+      }
+
+      .preloader-progress {
+        transform-origin: left center;
+        animation: progressRun 1.2s ease-out forwards;
+      }
+
+      @keyframes wordmarkPulse {
+        0% {
+          opacity: 0.25;
+        }
+        50% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0.35;
+        }
+      }
+
+      @keyframes progressRun {
+        0% {
+          transform: scaleX(0);
+        }
+        100% {
+          transform: scaleX(1);
+        }
+      }
+
+      .faq-item summary {
+        list-style: none;
+      }
+
+      .faq-item summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .faq-content {
+        display: grid;
+        grid-template-rows: 0fr;
+        opacity: 0;
+        transition:
+          grid-template-rows 350ms ease,
+          opacity 300ms ease;
+      }
+
+      .faq-content > div {
+        overflow: hidden;
+      }
+
+      .faq-item[open] .faq-content {
+        grid-template-rows: 1fr;
+        opacity: 1;
+      }
+
+      .faq-plus {
+        transition:
+          transform 300ms ease,
+          color 300ms ease;
+      }
+
+      .faq-item[open] .faq-plus {
+        transform: rotate(45deg);
+        color: #d4ff00;
+      }
+    </style>
+  </head>
+  <body
+    class="preloading grain-overlay overflow-x-hidden bg-offwhite text-charcoal font-sans antialiased"
+  >
+    <!-- Preloader -->
+    <div
+      id="preloader"
+      class="fixed inset-0 z-[120] flex items-center justify-center bg-charcoal"
+    >
+      <div class="absolute left-0 top-0 h-[2px] w-full bg-offwhite/20">
+        <div class="preloader-progress h-full w-full bg-lime"></div>
+      </div>
+      <p
+        class="preloader-wordmark font-serif text-3xl tracking-wide text-offwhite sm:text-4xl"
+      >
+        Vertex Digital
+      </p>
+    </div>
+
+    <!-- Navbar -->
+    <header
+      id="smart-navbar"
+      class="fixed top-0 left-0 z-50 w-full translate-y-0 transform transition-transform duration-500 ease-out"
+    >
+      <nav
+        class="mx-auto flex max-w-7xl items-center justify-between px-6 py-6 lg:px-10"
+      >
+        <a
+          href="#"
+          class="font-serif text-lg tracking-wide text-offwhite mix-blend-difference"
+          >AURELIA</a
+        >
+        <a
+          href="#contact"
+          class="rounded-full border border-offwhite/70 px-5 py-2 text-xs uppercase tracking-[0.18em] text-offwhite transition hover:border-lime hover:text-lime"
+        >
+          Start Project
+        </a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section
+        class="relative isolate flex min-h-screen items-center justify-center bg-charcoal px-6 py-40 text-center lg:px-10"
+        data-aos="zoom-out"
+      >
+        <div
+          class="absolute inset-0 -z-10 bg-[linear-gradient(135deg,rgba(255,255,255,0.08)_0%,rgba(255,255,255,0.01)_45%,rgba(212,255,0,0.08)_100%)]"
+        ></div>
+        <div class="absolute inset-0 -z-10 bg-grain opacity-80"></div>
+        <div
+          class="absolute inset-0 -z-10 bg-[url('https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=2000&q=80')] bg-cover bg-center opacity-15"
+        ></div>
+
+        <div class="max-w-6xl">
+          <h1
+            class="font-serif text-4xl font-extrabold uppercase leading-[0.95] tracking-tight text-offwhite sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl"
+          >
+            Crafting Digital Dominance
+          </h1>
+          <p
+            class="mx-auto mt-8 max-w-2xl text-sm text-offwhite/70 sm:text-base"
+          >
+            Editorial-grade strategy, immersive design systems, and
+            high-converting digital experiences for brands that refuse ordinary.
+          </p>
+        </div>
+      </section>
+
+      <!-- Services -->
+      <section class="bg-offwhite px-6 py-32 lg:px-10" data-aos="fade-right">
+        <div class="mx-auto grid max-w-7xl gap-16 lg:grid-cols-12">
+          <div class="lg:col-span-4">
+            <p class="text-xs uppercase tracking-[0.2em] text-charcoal/60">
+              Services
+            </p>
+          </div>
+          <div class="space-y-14 lg:col-span-8">
+            <article
+              class="border-b border-charcoal/15 pb-10"
+              data-aos="fade-right"
+              data-aos-delay="200"
+            >
+              <p class="text-sm tracking-[0.2em] text-charcoal/45">01</p>
+              <h2 class="mt-3 font-serif text-4xl sm:text-5xl md:text-6xl">
+                Brand Positioning
+              </h2>
+              <p class="mt-4 max-w-xl text-charcoal/70">
+                We define a clear market narrative that turns attention into
+                authority and authority into demand.
+              </p>
+            </article>
+
+            <article
+              class="border-b border-charcoal/15 pb-10"
+              data-aos="fade-right"
+              data-aos-delay="400"
+            >
+              <p class="text-sm tracking-[0.2em] text-charcoal/45">02</p>
+              <h2 class="mt-3 font-serif text-4xl sm:text-5xl md:text-6xl">
+                Digital Experience
+              </h2>
+              <p class="mt-4 max-w-xl text-charcoal/70">
+                Precision-crafted interfaces engineered to feel effortless while
+                guiding users to high-value actions.
+              </p>
+            </article>
+
+            <article
+              class="border-b border-charcoal/15 pb-10"
+              data-aos="fade-right"
+              data-aos-delay="600"
+            >
+              <p class="text-sm tracking-[0.2em] text-charcoal/45">03</p>
+              <h2 class="mt-3 font-serif text-4xl sm:text-5xl md:text-6xl">
+                Growth Systems
+              </h2>
+              <p class="mt-4 max-w-xl text-charcoal/70">
+                Performance loops, intelligent experimentation, and conversion
+                architecture designed for compounding ROI.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Results -->
+      <section
+        class="bg-charcoal px-6 py-36 text-offwhite lg:px-10"
+        data-aos="fade-up"
+      >
+        <div
+          class="mx-auto grid max-w-7xl gap-14 lg:grid-cols-12 lg:items-center"
+        >
+          <div class="lg:col-span-6">
+            <p class="text-xs uppercase tracking-[0.22em] text-offwhite/60">
+              Selected Result
+            </p>
+            <h3
+              class="mt-6 font-serif text-5xl leading-none sm:text-7xl md:text-8xl lg:text-9xl"
+            >
+              150% ROI
+            </h3>
+            <p class="mt-8 max-w-lg text-offwhite/70">
+              One quarter post-launch, conversion velocity doubled and campaign
+              efficiency reduced acquisition cost by 38%.
+            </p>
+            <a
+              href="#"
+              class="mt-10 inline-flex items-center rounded-full bg-lime px-6 py-3 text-xs font-medium uppercase tracking-[0.18em] text-charcoal transition hover:opacity-90"
+            >
+              View Case Study
+            </a>
+          </div>
+          <div class="lg:col-span-6">
+            <div class="relative h-[26rem] overflow-hidden rounded-sm">
+              <img
+                src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80"
+                alt="Architectural structure"
+                class="h-full w-full object-cover grayscale"
+              />
+              <div
+                class="pointer-events-none absolute inset-0 border border-offwhite/20"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section
+        class="bg-offwhite px-6 py-32 lg:px-10"
+        data-aos="fade-up"
+        data-aos-delay="120"
+      >
+        <div class="mx-auto max-w-5xl">
+          <p class="text-xs uppercase tracking-[0.2em] text-charcoal/55">FAQ</p>
+          <h4 class="mt-4 font-serif text-4xl sm:text-5xl md:text-6xl">
+            Common Questions
+          </h4>
+
+          <div class="mt-14 space-y-8">
+            <details class="faq-item border-b border-charcoal/15 pb-8">
+              <summary
+                class="flex cursor-pointer items-start justify-between gap-6 py-3"
+              >
+                <span class="font-serif text-2xl sm:text-3xl"
+                  >How long does a project typically take?</span
+                >
+                <span
+                  class="faq-plus pt-1 text-2xl leading-none text-charcoal/60"
+                  >+</span
+                >
+              </summary>
+              <div class="faq-content">
+                <div>
+                  <p class="pt-4 text-charcoal/70">
+                    Most engagements run between 4 and 10 weeks depending on
+                    scope, decision speed, and content readiness.
+                  </p>
+                </div>
+              </div>
+            </details>
+
+            <details class="faq-item border-b border-charcoal/15 pb-8">
+              <summary
+                class="flex cursor-pointer items-start justify-between gap-6 py-3"
+              >
+                <span class="font-serif text-2xl sm:text-3xl"
+                  >Do you only work with enterprise brands?</span
+                >
+                <span
+                  class="faq-plus pt-1 text-2xl leading-none text-charcoal/60"
+                  >+</span
+                >
+              </summary>
+              <div class="faq-content">
+                <div>
+                  <p class="pt-4 text-charcoal/70">
+                    We partner with growth-stage and enterprise teams that value
+                    strategic design and measurable performance outcomes.
+                  </p>
+                </div>
+              </div>
+            </details>
+
+            <details class="faq-item border-b border-charcoal/15 pb-8">
+              <summary
+                class="flex cursor-pointer items-start justify-between gap-6 py-3"
+              >
+                <span class="font-serif text-2xl sm:text-3xl"
+                  >Can you improve an existing website instead of
+                  rebuilding?</span
+                >
+                <span
+                  class="faq-plus pt-1 text-2xl leading-none text-charcoal/60"
+                  >+</span
+                >
+              </summary>
+              <div class="faq-content">
+                <div>
+                  <p class="pt-4 text-charcoal/70">
+                    Absolutely. We often start with high-impact UX and
+                    conversion refinements before deciding whether a full
+                    rebuild is needed.
+                  </p>
+                </div>
+              </div>
+            </details>
+
+            <details class="faq-item border-b border-charcoal/15 pb-8">
+              <summary
+                class="flex cursor-pointer items-start justify-between gap-6 py-3"
+              >
+                <span class="font-serif text-2xl sm:text-3xl"
+                  >What do you need from us to get started?</span
+                >
+                <span
+                  class="faq-plus pt-1 text-2xl leading-none text-charcoal/60"
+                  >+</span
+                >
+              </summary>
+              <div class="faq-content">
+                <div>
+                  <p class="pt-4 text-charcoal/70">
+                    A clear objective, key stakeholders, and access to current
+                    analytics or brand materials are enough to start strong.
+                  </p>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer
+      id="contact"
+      class="scroll-mt-28 bg-offwhite px-6 py-32 lg:px-10"
+      data-aos="fade-up"
+      data-aos-delay="150"
+    >
+      <div class="mx-auto grid max-w-7xl gap-16 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <p class="text-xs uppercase tracking-[0.2em] text-charcoal/50">
+            Contact
+          </p>
+          <h4 class="mt-4 font-serif text-4xl sm:text-5xl">
+            Let's Build Something Defining.
+          </h4>
+        </div>
+        <form
+          class="space-y-6 lg:col-span-7"
+          action="/contact"
+          method="POST"
+        >
+          <div>
+            <label
+              for="name"
+              class="mb-2 block text-xs uppercase tracking-[0.16em] text-charcoal/55"
+              >Nama</label
+            >
+            <input
+              id="name"
+              name="nama"
+              type="text"
+              placeholder="Nama Anda"
+              required
+              class="w-full border-b border-charcoal/30 bg-transparent px-1 py-3 text-charcoal outline-none placeholder:text-charcoal/40 focus:border-lime"
+            />
+          </div>
+          <div>
+            <label
+              for="email"
+              class="mb-2 block text-xs uppercase tracking-[0.16em] text-charcoal/55"
+              >Email</label
+            >
+            <input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="name@company.com"
+              required
+              class="w-full border-b border-charcoal/30 bg-transparent px-1 py-3 text-charcoal outline-none placeholder:text-charcoal/40 focus:border-lime"
+            />
+          </div>
+          <div>
+            <label
+              for="message"
+              class="mb-2 block text-xs uppercase tracking-[0.16em] text-charcoal/55"
+              >Pesan</label
+            >
+            <textarea
+              id="message"
+              name="pesan"
+              rows="4"
+              placeholder="Tulis pesan Anda di sini."
+              required
+              class="w-full border-b border-charcoal/30 bg-transparent px-1 py-3 text-charcoal outline-none placeholder:text-charcoal/40 focus:border-lime"
+            ></textarea>
+          </div>
+          <button
+            type="submit"
+            class="inline-flex rounded-full border border-charcoal px-7 py-3 text-xs uppercase tracking-[0.18em] text-charcoal transition hover:border-lime hover:bg-lime"
+          >
+            Send Inquiry
+          </button>
+        </form>
+      </div>
+    </footer>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const preloader = document.getElementById("preloader");
+        const navbar = document.getElementById("smart-navbar");
+        const faqItems = document.querySelectorAll(".faq-item");
+        let lastScrollY = window.scrollY;
+        const topThreshold = 0;
+
+        setTimeout(function () {
+          preloader.classList.add("hidden");
+          document.body.classList.remove("preloading");
+
+          setTimeout(function () {
+            preloader.remove();
+          }, 520);
+        }, 1400);
+
+        window.addEventListener(
+          "scroll",
+          function () {
+            const currentScrollY = window.scrollY;
+
+            if (currentScrollY <= topThreshold) {
+              navbar.classList.remove("-translate-y-full");
+              navbar.classList.add("translate-y-0");
+              lastScrollY = currentScrollY;
+              return;
+            }
+
+            if (currentScrollY > lastScrollY) {
+              navbar.classList.add("-translate-y-full");
+              navbar.classList.remove("translate-y-0");
+            } else {
+              navbar.classList.remove("-translate-y-full");
+              navbar.classList.add("translate-y-0");
+            }
+
+            lastScrollY = currentScrollY;
+          },
+          { passive: true },
+        );
+
+        faqItems.forEach(function (item) {
+          item.addEventListener("toggle", function () {
+            if (!item.open) return;
+
+            faqItems.forEach(function (otherItem) {
+              if (otherItem !== item) {
+                otherItem.open = false;
+              }
+            });
+          });
+        });
+
+        AOS.init({ duration: 1000, once: false, mirror: true });
+      });
+    </script>
+  </body>
+</html>

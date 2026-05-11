@@ -1,0 +1,1 @@
+Landing page `index.html` dipindahkan ke folder public secara manual.
